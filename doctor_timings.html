@@ -1,0 +1,91 @@
+{% include 'dhead.html' %}
+<div class="mt-20">
+    <div class=" p-5">
+        <div class="title text-center">Doctor Timings </div>
+        <form action="doctor_timings_action" method="post">
+            <div class="row">
+                <div class="col-1"></div>
+            <div class="col-2">
+                <div class="p-5">
+                    <label>Day</label>
+                    <div class="p-5">
+                       <select class="form-control" name="day">
+                           <option value="Sunday">Sunday</option>
+                           <option value="Monday">Monday</option>
+                           <option value="Tuesday">Tuesday</option>
+                           <option value="Wednesday">Wednesday</option>
+                           <option value="Thursday">Thursday</option>
+                           <option value="Friday">Friday</option>
+                           <option value="Saturday">Saturday</option>
+                       </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-2">
+                <div class="p-5">
+                    <label for="from_time">From time</label>
+                    <div>
+                        <input class="form-control" type="time" name="from_time" id="from_time" required placeholder="from_time">
+                    </div>
+                </div>
+            </div>
+            <div class="col-2">
+                <div class="p-5">
+                    <label for="to_time">To time</label>
+                    <div>
+                        <input class="form-control" type="time" name="to_time" id="to_time" required placeholder="to_time">
+                    </div>
+                </div>
+            </div>
+            <div class="col-2">
+                <div class="p-5">
+                    <label for="consultancy fee">Consultancy fee</label>
+                    <input class="form-control" type="number" name="consultancy_fee" id="consultancy fee" required placeholder="$ enter consultancy fee">
+                </div>
+            </div>
+            <div class="col-2">
+                <div class="p-5">
+                    <input class="btn mt-15 btn-primary" type="submit" value="add">
+                </div>
+            </div>
+            <div class="col-1"></div>
+            </div>
+        </form>
+    </div>
+    <div class="text-center">
+    {% if message!=None %}
+        {{message}}
+    {% endif %}    
+    </div>
+</div>
+
+<div class="p-10">
+    <table class="text-center table" border="1">
+        <tr>
+            <th>Day</th>
+            <th>From Time</th>
+            <th>To Time</th>
+            <th>Consultancy Fee</th>
+            <th>Slots</th>
+            <th>Delete</th>
+        </tr>
+        <tbody>
+            {% for doctor_timing in doctors_timings %}
+            <tr>
+                <td>{{doctor_timing['day']}}</td>
+                <td>{{doctor_timing['from_time'].strftime("%I:%M %p")}}</td>
+                <td>{{doctor_timing['to_time'].strftime("%I:%M %p")}}</td>
+                <td>${{doctor_timing['consultancy_fee']}}</td>
+                <td>
+                    <a class="btn btn-primary" href="slots?doctor_timing_id={{doctor_timing['_id']}}&day={{doctor_timing['day']}}">Slots</a>
+                </td>
+                <td>
+                    <a class="btn btn-primary" href="delete_timings?doctor_timing_id={{doctor_timing['_id']}}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+            {% endfor %}
+    </table>
+    </div>
+
+

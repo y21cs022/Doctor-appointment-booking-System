@@ -1,0 +1,44 @@
+{% include 'phead.html'%}
+<div class="patient-bgr">
+    <div class="text-secondary">.</div>
+    <div class="title text-center mt-15">Search Doctor and Book</div>
+    <form action="find_doctors">
+    <div class="row">
+       <div class="col-4 mt-20 ml-40">
+        <select class="form-control" name="specialization" id="specialization" onchange="this.form.submit()">
+            <option value="">--Choose Specialization--</option>
+            {% for doctor in specializations %}
+                <option value="{{doctor['specialization']}}">{{doctor['specialization']}}</option>
+            {% endfor %} 
+        </select>
+       </div>
+       <div class="col-4 mt-20 ml-40">
+            <input class="form-control" type="search" name="searchKeyword" placeholder="Search Doctor by name/phone" onchange="this.form.submit()">
+       </div>
+       <div class="col-4"></div>
+    </div>
+    </form>
+    <div class="row p-10">
+        {% for doctor in doctors%}
+        <div class="display-card back-ground-color  mt-20 p-10">
+         <div class="row">
+                <div class="col-3  mt-15">
+                <img src="https://static.vecteezy.com/system/resources/previews/015/079/156/original/doctor-illustration-on-a-background-premium-quality-symbols-icons-for-concept-and-graphic-design-vector.jpg" style="border-radius: 50%;height:100px">
+                </div>
+            <div class="col-4">
+                <div class="h2 ">{{doctor['first_name']}} {{doctor['last_name']}}</div>
+                <div class="bold ">{{doctor['experience']}} years Experience</div>
+                <div class="bold ">{{doctor['phone']}}</div>
+                <div class="bold ">{{doctor['specialization']}}</div>
+                <div class="bold">{{doctor['email']}}</div>
+                <div class="bold">{{doctor['address']}}</div>
+            </div>
+            <div class="col-3 ">
+                <a class=" title btn btn-primary text-secondary text-decoration mt-40" href="book_appointment?doctor_id={{doctor['_id']}}">Book Appointment</a>
+            </div>
+         </div>
+        </div>
+      
+        {% endfor%}
+    </div>
+</div>

@@ -1,0 +1,30 @@
+{% include 'ahead.html'%}
+<div class="home-bgr">
+  <div class="text-secondary">.</div>
+     <div class="title text-center">Medical stores</div>
+  <div class="p-10">
+    <table class="table text-center " border="1">
+        <tr>
+          <th>medical_store_id</th>
+          <th>name</th>
+          <th>email</th>
+          <th>phone</th>
+          <th>password</th>
+          <th>address</th>
+        </tr>
+    <tbody>
+      {% for medical_store in medical_stores %}
+          <tr>
+            <td>{{medical_store['_id']}}</td>
+            <td>{{medical_store['name']}}</td>
+            <td>{{medical_store['email']}}</td>
+            <td>{{medical_store['phone']}}</td>
+            <td>{{medical_store['password']}}</td>
+            <td>{{medical_store['address']}}</td>
+          </tr>
+    </tbody>
+    {% endfor %}
+  </table>
+  </div>
+
+</div>

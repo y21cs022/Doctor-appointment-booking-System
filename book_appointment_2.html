@@ -1,0 +1,77 @@
+{% include 'phead.html'%}
+<div>
+    <form action="book_appointment_3" method="post">
+
+        <div class="row p-10">
+            <div class="card-1 row table">
+                <div class="col-4">
+            <div class="p-20">
+                <div>Slot</div>
+                <div class="bold h1">{{slot['slot_number']}}</div>
+                <div class="bold">{{slot['slot_from_time'].strftime("%I:%M %p")}}--{{slot['slot_to_time'].strftime("%I:%M %p")}}</div>
+            </div>
+            <div class="p-20">
+                <div>Timings</div>
+                <div class="bold">Day {{doctor_timing['day']}}</div>
+                <div class="bold">Available {{doctor_timing['from_time'].strftime("%I:%M %p")}}--{{doctor_timing['to_time'].strftime("%I:%M %p")}}</div>
+            </div>
+            <div class="p-20">
+                <div class="h2">{{doctor['first_name']}} {{doctor['last_name']}}</div>
+                <div class="bold">{{doctor['phone']}}</div>
+            </div>
+        </div>
+        <div class="col-4 ">
+            <div class="p-20">
+              <textarea class="form-control" ROWS="20" name="description" id="description" placeholder="enter the description"></textarea>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="p-20">
+               <div class="bold">${{doctor_timing['consultancy_fee']}}</div>
+                <div class="mt-5">
+
+                    <div>
+                        <label class="">Card type</label>
+                        <select class="form-control" name="card_type" >
+                            <option value="Debit card">Debit card</option>
+                            <option value="Credit card">Credit card</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-5">
+                    <label for="card_number">Card number</label>
+                    <input class="form-control" type="number" id="card_number" name="card_number" required placeholder="enter card number">
+                </div>
+
+                <div class="mt-5">
+                    <label for="holder_name">Holder Name</label>
+                    <input class="form-control" type="text" id="holder_name" name="holder_name" required placeholder="enter card holder name">
+                </div>
+                <div class="mt-5">
+                    <label for="expire_date">Expire Date</label>
+                    <input class="form-control" type="month" id="expire_date" name="expire_date" required placeholder="enter expire date">
+                </div>
+
+                <div class="mt-5">
+                    <label for="cvv">Cvv</label>
+                    <input class="form-control" type="number" id="cvv" name="cvv" required placeholder="enter cvv ">
+                </div>
+                <div>
+                    <input type="hidden" value="{{slot['_id']}}" name="slot_id">
+                </div>
+
+                <div>
+                    <input type="hidden" value="{{doctor_timing['consultancy_fee']}}" name="consultancy_fee">
+                </div>
+                <div>
+                    <input type="hidden" value="{{appointment_date}}" name="appointment_date">
+                </div>
+                <div class="mt-10">
+                    <input class="btn btn-primary" type="submit" value="pay and book" >
+                </div>
+            </div>
+        </div>
+            </div>
+    </div>
+    </form>
+</div>

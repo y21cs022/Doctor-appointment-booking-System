@@ -1,0 +1,480 @@
+*{
+    padding:0;
+    margin:0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+    /* Primary Colors */
+    --primary: #007bff;
+    --primary-light: #66b2ff;
+    --primary-dark: #0056b3;
+    --primary-2:#d25f6bcc;
+  
+    /* Secondary Colors */
+    --secondary: #6c757d;
+    --secondary-light: #dee2e6;
+    --secondary-dark: #495057;
+  
+    /* Neutral Colors */
+    --background: #f8f9fa;
+    --foreground: #ffffff;
+    --border: #dee2e6;
+    --text-primary: #212529;
+    --text-primary-2:#474f58;
+    --text-secondary: #ffffff;;
+  
+    /* Semantic Colors */
+    --success: #28a745;
+    --warning: #ffc107;
+    --error: #dc3545;
+    --info: #17a2b8;
+  
+    /* Shadows */
+    --shadow-sm: 0px 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0px 4px 6px rgba(0, 0, 0, 0.2);
+  }
+.color-primary{
+    background-color: var(--primary);
+}
+
+.color-primary-light{
+    background-color: var(--primary-light);
+}
+.color-primary-dark{
+    background-color: var(--primary-dark);
+}
+.color-secondary{
+    background-color: var(--secondary);
+}
+.color-secondary-light{
+    background-color: var(--secondary-light);
+}
+.color-secondary-dark{
+    background-color: var(--secondary-dark);
+}
+.bg-background{
+    background-color: var(--background);
+}
+.bg-foreground{
+    background-color: var(--foreground);
+}
+.bg-border{
+    background-color: var(--border);
+}
+.text-primary{
+    color: var(--text-primary);
+}
+.text-secondary{
+    color: var(--text-secondary);
+}
+.text-center{
+    text-align: center;
+}
+.text-right{
+    text-align: right;
+}
+.text-left{
+    text-align: left;
+}
+.text-justify{
+    text-align: justify;
+}
+.text-decoration{
+    text-decoration: none;
+}
+.success{
+    background-color: var(--success);
+}
+.warning{
+    background-color: var(--warning);
+}
+.error{
+    background-color: var(--error);
+}
+.info{
+    background-color: var(--info);
+}
+.box-shadow-sm{
+    box-shadow:var(--shadow-sm) ;
+}
+.box-shadow-la{
+    box-shadow: var(--shadow-lg);
+}
+.color-white{
+    color: var(--foreground);
+}
+.mt-5 {
+    margin-top: 5px;
+}
+.mt-10 {
+    margin-top: 10px;
+}
+.mt-15 {
+    margin-top: 15px;
+}
+.mt-20 {
+    margin-top: 20px;
+}
+.mt-25 {
+    margin-top: 25px;
+}
+.mt-30 {
+    margin-top: 30px;
+}
+.mt-40 {
+    margin-top: 40px;
+}
+.mt-50 {
+    margin-top: 50px;
+}
+.mt-60 {
+    margin-top: 60px;
+}
+.mt-70 {
+    margin-top: 70px;
+}
+.mt-80 {
+    margin-top: 80px;
+}
+.mt-90 {
+    margin-top: 90px;
+}
+.mt-100 {
+    margin-top: 100px;
+}
+.mr-50{
+    margin-right: 50px;
+}
+.mr-20{
+    margin-right: 20px;
+}
+.ml-40{
+    margin-left: 40px;
+}
+.mr-50{
+    margin-right: 50px;
+}
+
+.h1 {
+    font-size: 200%;
+    font-weight: bold;
+}
+.h2 {
+    font-size: 180%;
+    font-weight: bold;
+}
+.h3 {
+    font-size: 160%;
+    font-weight: bold;
+}
+.h4 {
+    font-size: 130%;
+    font-weight: bold;
+}
+.h5 {
+    font-size: 100%;
+    font-weight: bold;
+}
+.h6 {
+    font-size: 80%;
+    font-weight: bold;
+}
+.p-5 {
+    padding: 5px;
+}
+.p-10 {
+    padding: 10px;
+}
+.p-15 {
+    padding: 15px;
+}
+.p-20 {
+    padding: 20px;
+}
+.p-25 {
+    padding: 25px;
+}
+.p-30 {
+    padding: 30px;
+}
+.p-35 {
+    padding: 35px;
+}
+.p-40 {
+    padding: 40px;
+}
+.p-50 {
+    padding: 50px;
+}
+.p-60 {
+    padding: 60px;
+}
+.p-70 {
+    padding: 70px;
+}
+.p-80 {
+    padding: 80px;
+}
+.p-90 {
+    padding: 90px;
+}
+.p-100 {
+    padding: 100px;
+}
+.col-1{
+    width:calc(100%/12*1)
+}
+.col-2{
+    width:calc(100%/12*2)
+}
+.col-3{
+    width:calc(100%/12*3)
+}
+.col-4{
+    width:calc(100%/12*4)
+}
+.col-5{
+    width:calc(100%/12*5)
+}
+.col-6{
+    width:calc(100%/12*6)
+}
+.col-7{
+    width:calc(100%/12*7)
+}
+.col-8{
+    width:calc(100%/12*8)
+}
+.col-9{
+    width:calc(100%/12*9)
+}
+.col-10{
+    width:calc(100%/12*10)
+}
+.col-11{
+    width:calc(100%/12*11)
+}
+.title{
+    font-size: 200%;
+    font-weight: bold;
+}
+.card {
+    border: 2px solid var(--primary-2);
+    border-radius: 7px;
+    margin:auto;
+    width:500px;
+}
+.display-card {
+    border: 2px solid var(--text-primary-2);
+    border-radius: 7px;
+    height:auto;
+    width:100%;
+}
+
+.card-1{
+    border: 2px solid var(--secondary-dark);
+    border-radius: 14px;
+}
+.card-2{
+    border: 2px solid var(--secondary-dark);
+    border-radius: 7px;
+    margin:auto;
+    width:600px;
+}
+.profile-card{
+    border: 2px solid var(--secondary-dark);
+    border-radius:100px;
+}
+.card-header {
+    border-bottom: 2px solid var(--secondary-light);
+    background-color: var(--secondary-light);
+    border-radius: 14px;
+
+}
+.card-footer {
+    border-top: 2px solid var(--secondary-light);
+    background-color: var(--secondary-dark);
+    border-radius: 14px;
+
+}
+.nav-links{
+    text-decoration: none;
+    padding: 10px;
+    color:#dddddd;
+    font-weight: bold;
+}
+
+.form-control {
+    display:block;
+    width: 100%;
+    padding: 7px;
+    border:none;
+    border-radius: 7px;
+    border-bottom: 2px solid var(--primary-dark);
+
+}
+.form-control:focus {
+    outline: none;
+}
+.form-control::placeholder {
+    color: var(--primary-light);
+}
+.form-group {
+    position: relative;
+}
+.form-group > .form-control {
+ padding-left: 25px;
+}
+.form-icon {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+}
+.btn {
+    display: block;
+    width: 100%;
+    padding: 7px;
+    border: none;
+    border-radius: 7px;
+    border: 2px solid var(--secondary);
+    text-decoration: none;
+    text-align: center;
+    color: black;
+    font-size: 100%;
+}
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+}
+.btn-primary:hover {
+    background-color: var(--primary-light);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-dark);
+    color: white;
+    border: none;
+}
+.btn-secondary:hover {
+    background-color: var(--secondary-light);
+}
+.btn-danger {
+    background-color: var(--error);
+    color: white;
+    border: none;
+}
+.btn-danger:hover {
+    background-color: var(--warning);
+}
+.row{
+    display:flex;
+   flex-wrap:wrap;
+}
+.bold{
+    font-weight:bold;
+}
+.form-row {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    }
+.nav-links:hover{
+        background-color: var(--primary-2);
+}
+.home-bgr{
+    background-image: url("https://drcarehomeopathy.in/assets/img/banner.jpg");
+    width: 100%;
+    height: 110vh;
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin: 0;
+}
+.color{
+    background: linear-gradient(to right, #006666,#472eb8);
+}
+.color-1{
+    background-color:  #006666;
+}
+.patient-bgr{
+    background-image: url("https://img.freepik.com/free-vector/network-mesh-wire-digital-technology-background_1017-27428.jpg?t=st=1744005443~exp=1744009043~hmac=473253192aee0b8b4f2f1836cb9fb1993aa9a91c99788350d1ba8e5b3c6a21f5&w=1380");
+    width: 100%;
+    height: 110vh;
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin: 0;
+}
+.patient1-bgr{
+    background-image: url("https://t3.ftcdn.net/jpg/05/22/48/72/240_F_522487262_yVsF7rCcFHx48L7G91rwh47ZV6IPjAgk.jpg");
+    width: 100%;
+    height: 110vh;
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin: 0;
+}
+.patient2-bgr{
+    background-image: url("https://www.practostatic.com/web-assets/home/assets/images/homepage.06859593240c3efd483fe48951cfe6ff.svg");
+
+    height: 95vh;
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin: 0;
+}
+.table{
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #dddddd;
+    
+}   
+td,th{
+    padding: 5px;
+}
+.text-font-12{
+    font-size:12px;
+}
+.text-font-22{
+    font-size: 22px;
+}
+.back-ground-color{
+    background-color:rgba(0, 0, 0, 0.3);
+    opacity:1;
+}
+.appointment-bgr{
+    background-image: url("https://cdn.pixabay.com/photo/2014/12/10/20/56/medical-563427_1280.jpg");
+    height: 95vh;
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin: 0;
+}
+.appointment1-bgr{
+    background-image: url("https://cdn.pixabay.com/photo/2020/12/16/01/04/doctor-5835367_1280.jpg");
+    height: 95vh;
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin: 0;
+}
+.appointment2-bgr{
+    background-image: url("https://cdn.pixabay.com/photo/2024/07/08/16/28/ai-generated-8881542_1280.jpg");
+    height: 95vh;
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin: 0;
+}
+.appointment3-bgr{
+    background-image: url("");
+    height: 95vh;
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size:cover;
+    margin: 0;
+}

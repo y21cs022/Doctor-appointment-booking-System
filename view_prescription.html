@@ -1,0 +1,61 @@
+{% if session['role'] == 'doctor' %}
+    {% include 'dhead.html'%}
+{% endif %}
+
+{% if session['role'] == 'patient' %}
+    {% include 'phead.html'%}
+{% endif %}
+
+{% if session['role'] == 'medical_store' %}
+    {% include 'mhead.html'%}
+{% endif %}
+{% if session['role']=='admin' %}
+    {% include 'ahead.html' %}
+{% endif %}
+<div class="title text-center" >Prescription</div>
+<div class="p-10">
+
+    <table border="1" class="table text-center">
+        <thead>
+        <tr>
+            <th>Prescription</th>
+            <th>Prescribed Date</th>
+            <th>status</th>
+            <th>patient_name</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for prescription in prescriptions%}
+        {% set appointment=get_appointment_by_appointment_id(prescription['appointment_id'])%}
+    {% set patient=get_patient_by_patient_id(appointment['patient_id'])%}
+             <tr>
+                <td>{{prescription['prescription']}}</td>
+                <td>{{prescription['prescribed_date'].strftime("%Y-%m-%d")}}</td>
+                <td>{{prescription['status']}}</td>
+                <td>{{patient['first_name']}}</td>
+                {% if prescription['status']=='Prescribed'%}
+                  <td>
+                      <form action="send_to_medical_store">
+                          <input type="hidden" name="prescription_id" value="{{prescription['_id']}}">
+                      <select name="medical_store_id">
+                          {% for medical_store in medical_stores%}
+                           <option value="{{medical_store['_id']}}">{{medical_store['name']}}</option>
+                          {% endfor%}
+                      </select>
+                          <input type="submit" value="Send To Medical Store">
+                      </form>
+                {% endif%}
+                </td>
+                <td>
+                    {% if session['role']=='medical_store' %}
+                        {% if prescription['status']=='Sent to Medical Store'%}
+                            <a href="mark_as_medicine_give?prescription_id={{prescription['_id']}}">Mark As Medicine Give</a>
+                        {% endif %}
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor%}
+        </tbody>
+    </table>
+</div>

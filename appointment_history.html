@@ -1,0 +1,91 @@
+{% if session['role']=='patient' %}
+    {% include 'phead.html' %}
+{% endif %}
+
+{% if session['role']=='doctor' %}
+    {% include 'dhead.html' %}
+{% endif %}
+
+{% if session['role']=='admin' %}
+    {% include 'ahead.html' %}
+{% endif %}
+<div class="title text-center mt-10">Appointments</div>
+<div>
+    <div class="row mt-10 p-10">
+        {% for appointment in appointments %}
+        {% set patient=get_patient_by_patient_id(appointment['patient_id'])%}
+        {% set slot=get_slot_by_slot_id(appointment['slot_id'])%}
+        {% set doctor_timing=get_doctor_timing_by_doctor_timing_id(slot['doctor_timing_id'])%}
+        {% set doctor=get_doctor_by_doctor_id(doctor_timing['doctor_id'])%}
+        <div class="card " style="width:100%;padding:1px;margin-top:10px">
+            <div class="row table">
+
+                <div class="col-4 p-5">
+                    <div class="text-font-12 ">Patient Name : </div>
+                    <div class="text-font-22 bold ">{{patient['first_name']}}({{patient['phone']}})</div>
+                </div>
+                <div class="col-4 p-5">
+                    <div class="text-font-12 ">Doctor Name : </div>
+                    <div class="text-font-22 bold ">{{doctor['first_name']}}({{doctor['phone']}})</div>
+                </div>
+                <div class="col-4 p-5">
+                    <div class="text-font-12 ">Status : </div>
+                    <div class="text-font-22 bold" style="text-transform: uppercase;">{{appointment['status']}}</div>
+                </div>
+            </div>
+            <hr>
+            <div class="row table">
+                <div class="col-3 p-5">
+                    <div class="text-font-12 ">SlotNumber : </div>
+                    <div class="text-font-22 bold">{{slot['slot_number']}}</div>
+                </div>
+                <div class="col-3 p-5">
+                     <div class="text-font-12 ">Slot Time : </div>
+                    <div class="text-font-22 bold">{{slot['slot_from_time'].strftime("%I:%M %p")}} to {{slot['slot_to_time'].strftime("%I:%M %p")}}</div>
+                </div>
+                <div class="col-3 p-5">
+                     <div class="text-font-12 ">Appointment on : </div>
+                    <div class="text-font-22 bold">{{appointment['appointment_date'].strftime("%Y-%m-%d")}}</div>
+                </div>
+                <div class="col-3 p-5">
+                    <div class="text-font-12 ">Day : </div>
+                    <div class="text-font-22 bold">{{doctor_timing['day']}}</div>
+                </div>
+            </div>
+            <hr>
+            <div class="col-12 p-5">
+                <div style="font-size:12px">Description</div>
+                <div class="mt-10" style="overflow:auto;height:20px">{{appointment['description']}}</div>
+            </div>
+            <div class="row table p-10">
+                <div class="col-2 mt-5">
+                    <a href="view_payments?appointment_id={{appointment['_id']}}" class="btn btn-primary">View Payments</a>
+                </div>
+                {% if session['role']=='doctor'%}
+                {% if appointment['status']=='appointment booked'%}
+                 <div class="col-2 p-5 mt-5 ml-40">
+                    <a href="accept_appointment?appointment_id={{appointment['_id']}}" class="btn btn-primary">Accept</a>
+                </div>
+                 <div class="col-2 p-5 mt-5 ml-40">
+                        <a href="cancel_appointment?appointment_id={{appointment['_id']}}" class="btn btn-danger">Reject</a>
+                </div>
+                {% endif%}
+                {% if appointment['status']=='Accepted'%}
+                     <div class="col-2 mt-5 ml-40">
+                        <a href="give_prescription?appointment_id={{appointment['_id']}}" class="btn btn-secondary">Give Prescription</a>
+                    </div>
+                {% endif%}
+
+                 {% endif%}
+                {% if appointment['status']=='Prescribed' or appointment['status'] == 'Completed'%}
+                     <div class="col-2 mt-5 ml-40">
+                        <a href="view_prescription?appointment_id={{appointment['_id']}}" class="btn btn-primary">Prescription</a>
+                    </div>
+                {% endif%}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+

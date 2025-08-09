@@ -1,0 +1,54 @@
+{% if session['role']=='admin' %}
+     {% include 'ahead.html' %}
+{% endif %}     
+{% if session['role']=='patient' %}
+    {% include 'phead.html' %}
+{% endif %}
+{% if session['role']=='medical_store' %}
+    {% include 'mhead.html' %}
+{% endif %}
+
+    <div class="home-bgr">
+        <div class="text-secondary">.</div>
+        <div class="title text-center">View Doctors</div>
+        <div class="p-10">
+           <table class="table text-center" border="1">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Experience</th>
+                <th>Specialization</th>
+                <th>Medical Degree</th>
+                <th>Status</th>
+                {% if session['role']=='admin' %}
+                    <th>Action</th>
+                {% endif %}
+            </tr>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{doctor['first_name']}} {{doctor['last_name']}}</td>
+                <td>{{doctor['email']}}</td>
+                <td>{{doctor['phone']}}</td>
+                <td>{{doctor['address']}}</td>
+                <td>{{doctor['experience']}} years</td>
+                <td>{{doctor['specialization']}}</td>
+                 <td><a href="../static/files/{{doctor['medical_degree']}}">see here</a></td>
+                <td>{{doctor['status']}}</td>
+                 {% if session['role']=='admin'%}
+                    <td>
+                        {% if doctor['status']=='authorized'%}
+                        <a href="unauthorized?doctor_id={{doctor['_id']}}" class="btn btn-danger">unauthorized</a>
+                        {% else %}
+                        <a href="authorized?doctor_id={{doctor['_id']}}" class="btn btn-primary">authorized</a>
+                        {% endif %}
+                    </td>
+                 {% endif %}
+            </tr>
+        </tbody>
+        {% endfor %}
+    </table>
+        </div>
+    </div>   

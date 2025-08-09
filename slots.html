@@ -1,0 +1,50 @@
+{% include 'dhead.html' %}
+<div class="mt-20 p-10">
+    <div class="row table card-1 p-5">
+        <div class="col-2">
+            <div class="text-font-12">Doctor</div>
+            <div class="bold">{{doctor['first_name']}} {{doctor['last_name']}} {{doctor['phone']}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">Day</div>
+            <div class="bold">{{doctor_timing['day']}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">From_Time</div>
+            <div class="bold">{{doctor_timing['from_time'].strftime("%I:%M %p")}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">To_Time</div>
+            <div class="bold">{{doctor_timing['to_time'].strftime("%I:%M %p")}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">consultancy Fee</div>
+            <div class="bold">${{doctor_timing['consultancy_fee']}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">Choose Date </div>
+            <form action="slots">
+                <div>
+                    <input type="hidden" value="{{doctor_timing['_id']}}">
+                </div>
+                <div>
+                    <input type="hidden" value="{{doctor_timing['day']}}">
+                </div>
+                <div>
+                    <input class="form-control bold" type="date" name="appointment_date" value="{{appointment_date}}" onchange="this.form.submit()">
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="row mt-20">
+        {% for slot in slots %}
+            <div class="col-2 text-center p-5">
+                <div class="card-1 p-10">
+                    <div class="text-font-22 bold ">{{slot['slot_number']}}</div>
+                    <div class="table">{{slot['slot_from_time'].strftime("%I:%M %p")}}-{{slot['slot_to_time'].strftime("%I:%M %p")}}</div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+

@@ -1,0 +1,61 @@
+{% include 'phead.html' %}
+<div class="mt-20 p-10">
+    <div class="row table card-1 p-5">
+        {% if doctor_timing!=None%}
+        <div class="col-2">
+            <div class="text-font-12">Doctor</div>
+            <div class="bold">{{doctor['first_name']}} {{doctor['last_name']}} {{doctor['phone']}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">Day</div>
+            <div class="bold">{{doctor_timing['day']}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">From_Time</div>
+            <div class="bold">{{doctor_timing['from_time'].strftime("%I:%M %p")}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">To_Time</div>
+            <div class="bold">{{doctor_timing['to_time'].strftime("%I:%M %p")}}</div>
+        </div>
+        <div class="col-2">
+            <div class="text-font-12">consultancy Fee</div>
+            <div class="bold">${{doctor_timing['consultancy_fee']}}</div>
+        </div>
+        {% else %}
+        <div class="col-2">
+            <div class="text-font-12">Doctor</div>
+            <div class="bold">{{doctor['first_name']}} {{doctor['last_name']}} {{doctor['phone']}}</div>
+        </div>
+         <div class="col-2">
+            <div class="text-font-12">Day</div>
+            <div class="bold">{{day}}</div>
+        </div>
+        {% endif%}
+         <div class="col-2">
+            <div class="text-font-12">Choose Date </div>
+            <form action="book_appointment">
+                <input type="hidden" name="doctor_id" value="{{doctor_id}}">
+                <div>
+                    <input class="form-control bold" type="date" name="appointment_date" value="{{appointment_date}}" onchange="this.form.submit()">
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="row mt-20">
+        {% for slot in slots %}
+        {% set is_available=is_slot_available(slot['_id'],appointment_date)%}
+            <div class="col-2 text-center p-5">
+                <div class="card-1 p-10">
+                    <div class="text-font-22 bold ">{{slot['slot_number']}}</div>
+                    <div class="table">{{slot['slot_from_time'].strftime("%I:%M %p")}}-{{slot['slot_to_time'].strftime("%I:%M %p")}}</div>
+                    {% if is_available %}
+                         <div class="btn btn-primary mt-20"><a class="text-decoration text-secondary" href="book_appointment_2?slot_id={{slot['_id']}}&appointment_date={{appointment_date}}">select</a></div>
+                    {% else %}
+                        <div class="btn btn-danger mt-20">Not available</div>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>

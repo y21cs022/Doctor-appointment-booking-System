@@ -1,0 +1,27 @@
+{% include 'dhead.html' %}
+<div class="">
+    <div class="patient-bgr">
+        <div class="text-secondary">.</div>
+        <div class="row">
+            <div class="col-4"></div>
+            <div class="col-6 mt-80">
+                <div class="card p-5 ">
+                    <div class="title text-center ">Give Prescription</div>
+                    <form action="give_prescription_action" method="post">
+                        <input type="hidden" name="appointment_id" value="{{appointment_id}}">
+                        <div class="p-5" >
+                            <label for="prescription">Prescription</label>
+                            <div class="form-group">
+                                <textarea class="form-control"  name="prescription" id="Prescription" required placeholder="Enter Prescription"></textarea>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <input class="btn btn-primary " type="submit" value="Give">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

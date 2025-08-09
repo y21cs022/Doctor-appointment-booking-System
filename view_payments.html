@@ -1,0 +1,46 @@
+{% if session['role'] == 'doctor' %}
+    {% include 'dhead.html'%}
+{% endif %}
+
+{% if session['role'] == 'patient' %}
+    {% include 'phead.html'%}
+{% endif %}
+
+{% if session['role'] == 'medical_store' %}
+    {% include 'mhead.html'%}
+{% endif %}
+{% if session['role']=='admin' %}
+    {% include 'ahead.html' %}
+{% endif %}
+<div class="h4" style="text-align:center">View Payment</div>
+<div class="mt-10 p-10 ">
+    <div class="card table " style="width:100%; padding:1px">
+        <div class="row ">
+            {% set patient=get_patient_by_patient_id(payment['patient_id'])%}
+            <div class="col-2 p-5">
+                <div>Amount</div>
+                <div class="text-font-22 bold ">$ {{payment['consultancy_fee']}}</div>
+            </div>
+            <div class="col-2 p-5">
+                <div class="text-font-12 ">Date Of Payment</div>
+                <div class="text-font-22 bold ">{{payment['date_of_payment'].strftime("%Y-%m-%d")}}</div>
+            </div>
+            <div class="col-2 p-5">
+                <div class="text-font-12 ">Patient Name </div>
+                <div class="text-font-22 bold ">{{patient['first_name']}}</div>
+            </div>
+            <div class="col-2 p-5">
+                <div class="text-font-12 ">Status</div>
+                <div class="text-font-22 bold ">{{payment['status']}}</div>
+            </div>
+            <div class="col-2 p-5">
+                <div class="text-font-12 ">Card Type</div>
+                <div class="text-font-22 bold ">{{payment['card_type']}}</div>
+            </div>
+            <div class="col-2 p-5">
+                <div class="text-font-12 ">Card Name</div>
+                <div class="text-font-22 bold ">{{payment['holder_name']}}</div>
+            </div>
+        </div>
+    </div>
+</div>
